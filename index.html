@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trình xem tài liệu PDF trực tuyến.">
+  <meta name="theme-color" content="#101827">
+  <title>PDF Viewer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Trang chủ PDF Viewer">
+      <span class="brand-mark">PDF</span>
+      <span id="docTitle">Tài liệu trực tuyến</span>
+    </a>
+    <div class="top-actions">
+      <button id="fullscreenBtn" class="button button-quiet" type="button" title="Toàn màn hình">⛶ <span class="optional">Toàn màn hình</span></button>
+      <a id="downloadBtn" class="button button-primary" href="document.pdf" download>Tải PDF</a>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="toolbar" aria-label="Công cụ xem PDF">
+      <div class="tool-group">
+        <button id="prevBtn" class="icon-button" type="button" aria-label="Trang trước" title="Trang trước">‹</button>
+        <label class="page-control">
+          <input id="pageNumber" type="number" min="1" value="1" aria-label="Số trang">
+          <span>/ <span id="pageCount">—</span></span>
+        </label>
+        <button id="nextBtn" class="icon-button" type="button" aria-label="Trang sau" title="Trang sau">›</button>
+      </div>
+      <div class="tool-group zoom-group">
+        <button id="zoomOutBtn" class="icon-button" type="button" aria-label="Thu nhỏ" title="Thu nhỏ">−</button>
+        <span id="zoomLabel" class="zoom-label">100%</span>
+        <button id="zoomInBtn" class="icon-button" type="button" aria-label="Phóng to" title="Phóng to">+</button>
+        <button id="fitBtn" class="button button-quiet" type="button">Vừa khung</button>
+      </div>
+    </section>
+
+    <section class="viewer-wrap">
+      <div id="status" class="status" role="status">Đang tải tài liệu…</div>
+      <div id="errorBox" class="error-box" hidden>
+        <h2>Không thể mở tài liệu PDF</h2>
+        <p id="errorMessage">Vui lòng kiểm tra file document.pdf đã được tải lên cùng trang web hay chưa.</p>
+        <p class="hint">Tên file phải chính xác là <code>document.pdf</code> và nằm cùng thư mục với <code>index.html</code>.</p>
+      </div>
+      <div id="pages" class="pages" aria-label="Nội dung PDF"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>PDF Viewer</span>
+    <span>Chia sẻ đường link để người khác xem trực tuyến</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
